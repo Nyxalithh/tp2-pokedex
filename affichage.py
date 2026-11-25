@@ -4,7 +4,9 @@
 def fiche(pokemon):
     """Retourne le texte de la fiche d'un Pokémon."""
     texte = "=== " + pokemon["name"].capitalize() + " (#" + str(pokemon["id"]) + ") ===\n"
-    types = [pokemon["types"][0]["type"]["name"]]
+    types = []
+    for i in range(len(pokemon["types"])):
+        types.append(pokemon["types"][i]["type"]["name"])
     texte += "Types  : " + ", ".join(types) + "\n"
     texte += "Taille : " + str(pokemon["height"]) + " m\n"
     texte += "Poids  : " + str(pokemon["weight"]) + " kg\n"
@@ -30,6 +32,6 @@ def fiche(pokemon):
 def liste(noms):
     """Retourne une liste numérotée : une ligne par nom."""
     lignes = []
-    for i in range(1, len(noms)):
-        lignes.append(f"{i}. {noms[i]}")
+    for i in range(0, len(noms)):
+        lignes.append(f"{i+1}. {noms[i]}")
     return "\n".join(lignes)
