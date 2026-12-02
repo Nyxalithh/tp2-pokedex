@@ -24,7 +24,9 @@ def peut_ajouter(equipe, nom):
 
 def ajouter(nom):
     """Ajoute un Pokémon à l'équipe. Retourne True si c'est fait, False sinon."""
-    equipe = []
+    
+    equipe = charger_equipe()
+
     if not peut_ajouter(equipe, nom):
         return False
     equipe.append(nom)
