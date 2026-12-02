@@ -18,8 +18,13 @@ def sauvegarder_equipe(equipe):
 
 
 def peut_ajouter(equipe, nom):
-    """Dit si on a le droit d'ajouter ce Pokémon à l'équipe."""
-    return len(equipe) <= TAILLE_MAX
+
+    for el in equipe:
+        if el == nom:
+            return False
+
+
+    return len(equipe) < 6
 
 
 def ajouter(nom):
